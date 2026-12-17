@@ -1,0 +1,152 @@
+{
+  "start_date": "2026-12-17",
+  "selected_dish": "crepe",
+  "subjects": [
+    {
+      "id": "aec78896",
+      "name": "수학",
+      "color": "#F28B82",
+      "exam_date": "2026-12-24",
+      "done": true,
+      "units": []
+    },
+    {
+      "id": "15c72603",
+      "name": "영어",
+      "color": "#F6BD60",
+      "exam_date": "2026-12-23",
+      "done": true,
+      "units": []
+    },
+    {
+      "id": "dd67f032",
+      "name": "과학",
+      "color": "#84A59D",
+      "exam_date": "2026-12-19",
+      "done": true,
+      "units": [
+        {
+          "id": "47b7e6c3",
+          "title": "1",
+          "amount": 10,
+          "minutes": 50,
+          "done": true,
+          "pomodoros": 0
+        },
+        {
+          "id": "eeeb8532",
+          "title": "암rl",
+          "amount": 10,
+          "minutes": 50,
+          "done": true,
+          "pomodoros": 0
+        }
+      ]
+    }
+  ],
+  "schedule": {
+    "2026-12-19": {
+      "exam": [
+        "과학"
+      ],
+      "study": [
+        {
+          "subject_id": "aec78896",
+          "subject": "수학",
+          "unit_id": null,
+          "unit": "핵심 내용 복습",
+          "minutes": 50
+        }
+      ]
+    },
+    "2026-12-23": {
+      "exam": [
+        "영어"
+      ],
+      "study": [
+        {
+          "subject_id": "aec78896",
+          "subject": "수학",
+          "unit_id": null,
+          "unit": "핵심 내용 복습",
+          "minutes": 50
+        }
+      ]
+    },
+    "2026-12-24": {
+      "exam": [
+        "수학"
+      ],
+      "study": []
+    },
+    "2026-12-17": {
+      "exam": [],
+      "study": [
+        {
+          "subject_id": "dd67f032",
+          "subject": "과학",
+          "unit_id": "47b7e6c3",
+          "unit": "1",
+          "minutes": 50
+        }
+      ]
+    },
+    "2026-12-18": {
+      "exam": [],
+      "study": [
+        {
+          "subject_id": "dd67f032",
+          "subject": "과학",
+          "unit_id": "47b7e6c3",
+          "unit": "1",
+          "minutes": 50
+        }
+      ]
+    },
+    "2026-12-20": {
+      "exam": [],
+      "study": [
+        {
+          "subject_id": "15c72603",
+          "subject": "영어",
+          "unit_id": null,
+          "unit": "핵심 내용 복습",
+          "minutes": 50
+        }
+      ]
+    },
+    "2026-12-21": {
+      "exam": [],
+      "study": [
+        {
+          "subject_id": "aec78896",
+          "subject": "수학",
+          "unit_id": null,
+          "unit": "핵심 내용 복습",
+          "minutes": 50
+        }
+      ]
+    },
+    "2026-12-22": {
+      "exam": [],
+      "study": [
+        {
+          "subject_id": "15c72603",
+          "subject": "영어",
+          "unit_id": null,
+          "unit": "핵심 내용 복습",
+          "minutes": 50
+        }
+      ]
+    }
+  },
+  "pomodoro_logs": [
+    {
+      "time": "2026-12-17 22:59",
+      "subject": "수학",
+      "unit": "자유 복습",
+      "minutes": 25
+    }
+  ],
+  "last_plan_note": "시험 날짜를 기준으로 하루에 한 과목씩 배정했습니다."
+}
