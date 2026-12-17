@@ -403,10 +403,6 @@ def render_add_subject(state):
                     st.warning("과목 이름을 입력해 주세요.")
 
 
-
-
-
-
 def render_calendar(state):
     st.subheader("🗓️ 시험까지 공부 달력")
 
@@ -524,10 +520,8 @@ def render_calendar(state):
 
     # 이번 주부터 마지막 시험 주까지 표시
     current_date = start_date
-    week_number = 0
 
     while current_date <= end_date:
-        week_number += 1
         week_end = current_date + timedelta(days=6)
 
         st.markdown(
@@ -593,6 +587,7 @@ def render_calendar(state):
 
         current_date += timedelta(days=7)
 
+
 def render_progress(state):
     st.subheader("📊 전체 공부 진행도")
 
@@ -617,6 +612,53 @@ def render_plan_page(state):
         render_subjects(state)
 
     with right:
+        # 달력 계획표 만들기 버튼
+        if st.button(
+            "🗓️ 달력 계획표 만들기",
+            use_container_width=True
+        ):
+            planner.build_reverse_rotation_plan(state)
+            st.success("달력 계획표를 만들었어요!")
+            st.rerun()
+
+        # 전체 초기화 버튼
+        if st.button(
+            "🗑️ 전체 초기화",
+            use_container_width=True,
+            key="show_reset_confirm"
+        ):
+            st.session_state.confirm_full_reset = True
+
+        if st.session_state.get("confirm_full_reset", False):
+            st.warning(
+                "정말 전체 데이터를 초기화할까요? "
+                "등록한 과목, 단원, 공부 계획, 공부 기록이 모두 삭제됩니다."
+            )
+
+            confirm_col1, confirm_col2 = st.columns(2)
+
+            with confirm_col1:
+                if st.button(
+                    "네, 전체 초기화",
+                    use_container_width=True,
+                    key="confirm_full_reset_yes"
+                ):
+                    state.clear()
+                    state.update(planner.default_state())
+                    planner.save_state(state)
+
+                    st.session_state.confirm_full_reset = False
+                    st.rerun()
+
+            with confirm_col2:
+                if st.button(
+                    "취소",
+                    use_container_width=True,
+                    key="confirm_full_reset_no"
+                ):
+                    st.session_state.confirm_full_reset = False
+                    st.rerun()
+
         render_calendar(state)
         render_progress(state)
         render_cooking(state)
@@ -649,21 +691,71 @@ def render_study_page(state):
     left, right = st.columns([1, 1.2])
 
     with left:
-        st.subheader("📖 오늘 할 공부")
+        # 오늘 공부할 과목 크게 표시
+        st.markdown("""
+        <div style="
+            background:#fff1df;
+            border:2px solid #d9b995;
+            border-radius:18px;
+            padding:16px 20px;
+            margin-bottom:15px;
+            text-align:center;
+        ">
+            <div style="font-size:25px;font-weight:bold;color:#805d43;">
+                📖 오늘 할 공부
+            </div>
+            <div style="font-size:13px;color:#a58a70;margin-top:5px;">
+                오늘의 공부 목표를 확인해 보세요!
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
         today_schedule = planner.get_day_schedule(state, date.today())
 
         if today_schedule.get("study"):
             for item in today_schedule["study"]:
                 st.markdown(f"""
-                <div class="paper-card">
-                  <h2>{item['subject']}</h2>
-                  <p>📚 {item['unit']}</p>
-                  <p>⏱ 예상 공부 시간: {item['minutes']}분</p>
+                <div style="
+                    background:#fffaf0;
+                    border:2px solid #d9b995;
+                    border-radius:20px;
+                    padding:28px 22px;
+                    margin-bottom:18px;
+                    box-shadow:0 4px 12px #9a775015;
+                    text-align:center;
+                ">
+                  <div style="font-size:17px;color:#a58a70;">
+                    오늘의 공부 과목
+                  </div>
+                  <div style="
+                    font-size:32px;
+                    font-weight:bold;
+                    color:#805d43;
+                    margin:12px 0;
+                  ">
+                    {item['subject']}
+                  </div>
+                  <div style="
+                    font-size:20px;
+                    color:#8d7156;
+                    margin-bottom:10px;
+                  ">
+                    📚 {item['unit']}
+                  </div>
+                  <div style="
+                    font-size:18px;
+                    color:#c16e50;
+                    font-weight:bold;
+                  ">
+                    ⏱ 예상 공부 시간: {item['minutes']}분
+                  </div>
                 </div>
                 """, unsafe_allow_html=True)
         else:
-            st.info("오늘의 자동 공부 계획이 없어요. 아래에서 과목을 선택해 공부할 수 있어요.")
+            st.info(
+                "오늘의 자동 공부 계획이 없어요. "
+                "공부 계획 페이지에서 달력 계획표를 만들어 주세요."
+            )
 
         subjects = state["subjects"]
         subject_names = [s["name"] for s in subjects]
